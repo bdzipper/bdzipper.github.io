@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"E:/claude/static-homepage/.claude/hooks/read-readme-before-edit.js\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
