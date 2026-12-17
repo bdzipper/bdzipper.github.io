@@ -1,0 +1,1531 @@
+/* ===== 基础重置 ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --color-bg: #0c1220;
+  --color-text: #e9edf6;
+  --color-muted: #9aa6bd;
+  --color-primary: #2563eb;
+  --color-primary-dark: #1d4ed8;
+  --color-section-alt: rgba(255, 255, 255, 0.05);   /* 浅色模块 */
+  --color-border: rgba(255, 255, 255, 0.10);
+  /* 夜色渐变中用以区分模块的中间色与浅色叠加层 */
+  --tint-middle: rgba(140, 160, 210, 0.10);          /* 中间色 */
+  --tint-light: rgba(255, 255, 255, 0.05);           /* 浅色 */
+  --night-dusk: #1b2540;
+  --night-mid: #131a2c;
+  --night-deep: #0c1220;
+  --night-dawn: #283356;
+  --radius: 8px;
+  --max-width: 1100px;
+  --space: 1rem;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--color-text);
+  /* 贯通整夜的背景渐变：黄昏 → 入夜 → 午夜 → 凌晨 → 黎明前 */
+  background: linear-gradient(
+    180deg,
+    var(--night-dusk) 0%,
+    var(--night-mid) 30%,
+    var(--night-deep) 55%,
+    var(--night-mid) 78%,
+    var(--night-dawn) 100%
+  );
+  background-attachment: fixed; /* 渐变贯通全页，不随模块重置 */
+  line-height: 1.6;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* ===== 页头 ===== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(12, 18, 32, 0.8);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  height: 60px;
+}
+
+/* 页眉中间标题：绝对定位居中，左右留白 */
+.header-title {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  text-decoration: none;
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.logo-main--sm {
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.logo {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+  text-decoration: none;
+  color: var(--color-text);
+}
+
+.logo-main {
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: 0.01em;
+  color: var(--color-text);
+}
+
+.logo-sub {
+  font-size: 0.68rem;
+  color: var(--color-muted);
+  margin-top: 1px;
+  white-space: nowrap;
+}
+
+/* 滚动分解动画的单字容器 */
+.logo-char {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* 页眉精简 logo：单行、无动画、无副标 */
+.logo--plain {
+  flex-direction: row;
+  font-weight: 800;
+  font-size: 1.15rem;
+}
+
+.nav {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav a {
+  color: var(--color-muted);
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: color 0.2s;
+}
+
+.nav a:hover {
+  color: var(--color-primary);
+}
+
+/* ===== 语言切换按钮 ===== */
+.lang-switch {
+  display: inline-flex;
+  gap: 0.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 0.2rem;
+  background: rgba(20, 28, 46, 0.8);
+}
+
+.lang-btn {
+  display: inline-block;
+  text-decoration: none;
+  background: transparent;
+  color: var(--color-muted);
+  font-family: inherit;
+  font-size: 0.85rem;
+  padding: 0.3rem 0.6rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.lang-btn:hover {
+  color: var(--color-primary);
+}
+
+.lang-btn.is-active {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+/* 移动端菜单按钮 */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.nav-toggle span {
+  width: 22px;
+  height: 2px;
+  background: var(--color-text);
+}
+
+/* ===== 首屏 ===== */
+.hero {
+  position: relative; /* 作为 .hero-bottom 绝对定位的参照 */
+  min-height: calc(100vh - 60px); /* 页眉 60px + 首屏 = 整屏 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem 0;
+  overflow: hidden; /* 大字号分解时裁剪溢出字符，避免横向滚动条 */
+  /* 背景透明：贯通整夜的 body 纯色渐变直接贯通首屏 */
+}
+
+/* ===== 首屏 A/B 区块 ===== */
+/* A（0–20%）：去色实物图片背景；B（20–40%）：还原为纯色背景
+   （自身不带背景，透出 body 贯通整夜的渐变）。
+   原 B 区的波点过渡蒙版移至 A 区下半部分的 1/3（首屏约 13.3%–20%）；
+   波点带同段叠加纯色过渡蒙版（由虚到实、渐变过渡到纯色背景）。
+   AB 整段另覆盖一层与背景色相同的颜色滤镜（.hero-zone-tint）：
+   滤镜颜色仅取自夜色色板、与图片无关，后续替换背景图不影响该滤镜；
+   叠在 B 区纯色背景上时与背景同色、不改变其外观。
+   层序：图片（::before）→ 纯色蒙版（.hero-zone-fade）→ 波点（canvas）
+        → 颜色滤镜（.hero-zone-tint，覆盖 AB 整段） */
+.hero-zone-media,
+.hero-zone-b {
+  position: absolute;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  z-index: -1; /* 与星光层同级，位于标题等内容下方 */
+}
+/* A 区：图片背景 */
+.hero-zone-media {
+  top: 0;
+  height: 20%;
+}
+/* 图片层：去色实物背景 */
+.hero-zone-media::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../pictures/metal-zipper.jpg") center / cover no-repeat; /* 图片路径可改 */
+  filter: grayscale(1);
+  -webkit-filter: grayscale(1);
+}
+/* 波点蒙版层：A 区下半部分的 1/3（即首屏约 13.3%–20%） */
+.hero-zone-media canvas {
+  position: absolute;
+  top: 66.6667%;
+  left: 0;
+  width: 100%;
+  height: 33.3333%;
+  display: block;
+}
+/* 纯色过渡蒙版：与波点带同段（A 区下半 1/3，首屏约 13.3%–20%），
+   自上而下渐变、由虚到实：顶端透明（图片清晰可见），向下逐渐压实，
+   末端为纯色 #131a2c（= --night-mid，B 区纯色背景色），与 B 区无缝衔接 */
+.hero-zone-fade {
+  position: absolute;
+  top: 66.6667%;
+  left: 0;
+  width: 100%;
+  height: 33.3333%;
+  background: linear-gradient(
+    180deg,
+    rgba(19, 26, 44, 0) 0%,
+    rgba(19, 26, 44, 0.55) 45%,
+    rgba(19, 26, 44, 0.88) 78%,
+    #131a2c 100%
+  );
+}
+/* 颜色滤镜层：覆盖 A/B 整段（首屏 0–40%），颜色与背景色相同——
+   沿用 body 贯通渐变在该段的夜色三色（--night-dusk / --night-mid /
+   --night-deep），半透明叠加。滤镜由背景色板决定、与图片无关，
+   后续替换背景图不影响该滤镜；叠在 B 区上时同色相融、不改变其外观 */
+.hero-zone-tint {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 40%;
+  pointer-events: none;
+  z-index: -1; /* 与 A/B 区块同级，按 DOM 顺序覆盖其上 */
+  background: linear-gradient(
+    180deg,
+    rgba(27, 37, 64, 0.5) 0%,   /* --night-dusk */
+    rgba(19, 26, 44, 0.5) 50%,  /* --night-mid（A/B 分界处） */
+    rgba(12, 18, 32, 0.5) 100%  /* --night-deep */
+  );
+}
+
+/* B 区：还原为纯色背景，透出 body 贯通渐变 */
+.hero-zone-b {
+  top: 20%;
+  height: 20%;
+  background: none;
+}
+
+.hero-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  width: 100%;
+}
+
+/* 副标题 + 按钮：钉在首屏可视最底部（窗口最大化、页面置顶时） */
+.hero-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 0 1.25rem;
+}
+
+/* ===== 首屏「开始浏览」下箭头（替代按钮） ===== */
+/* 两个平行的透明下箭头：整体等比放大、两边角度不变，
+   每只可见竖向高度 ≈ 原 .btn（≈45px）的 2/3 ≈ 30px；
+   两箭头同轴对齐页面中线居中，上下错开且部分重叠；
+   点击滚动到 #features，鼠标靠近或键盘聚焦时两箭头交替向下闪动 */
+.scroll-cue {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.25rem 0.5rem;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+/* 透明感应区：外扩一圈，鼠标未压到箭头上（靠近）即触发闪动 */
+.scroll-cue::before {
+  content: "";
+  position: absolute;
+  inset: -1.25rem;
+}
+.scroll-cue:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 999px;
+}
+.scroll-cue__arrow {
+  display: block;
+  width: 42px;  /* 可见 ∨：高 ≈ 42/√2 ≈ 30px（原按钮 2/3），宽 ≈ 59px */
+  height: 42px;
+  opacity: 0.5;
+  transition: opacity 0.2s;
+}
+/* 两箭头同轴（页面中线）上下排布，加深重叠：后箭头上沿切入前箭头约 1/3 高度 */
+.scroll-cue__arrow:last-child {
+  margin-top: -22px;
+  opacity: 0.8;
+}
+/* 箭头本体：透明背景，仅右、下两条描边旋转 45° 构成下箭头（角度不变） */
+.scroll-cue__chevron {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-right: 15px solid var(--color-text);
+  border-bottom: 15px solid var(--color-text);
+  transform: rotate(45deg);
+}
+/* 靠近 / 聚焦：交替向下闪动（第二只延迟半拍，形成向下流动感） */
+@keyframes scroll-cue-flash {
+  0%, 100% { opacity: 0.45; transform: translateY(0); }
+  50%      { opacity: 1;    transform: translateY(6px); }
+}
+.scroll-cue:hover .scroll-cue__arrow,
+.scroll-cue:focus-visible .scroll-cue__arrow {
+  animation: scroll-cue-flash 0.9s ease-in-out infinite;
+}
+.scroll-cue:hover .scroll-cue__arrow:last-child,
+.scroll-cue:focus-visible .scroll-cue__arrow:last-child {
+  animation-delay: 0.18s;
+}
+
+.hero-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.logo-main--xl {
+  /* 字号大到接近半屏高：取 16vw 与 42vh 的较小者，防横向溢出 */
+  font-size: clamp(2.5rem, min(16vw, 42vh), 14rem);
+  line-height: 1;
+  margin: 0;
+}
+
+.hero-subtitle {
+  color: var(--color-text);
+  max-width: 540px;
+  margin: 0;
+  font-size: 1.75rem; /* 与第二模块副标题同步 */
+  font-weight: 700; /* 加粗，与第二模块副标题同步 */
+}
+
+/* ===== 第一模块副标题 → 第二模块副标题 拆分/移动/合成粒子层 ===== */
+.morph-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5; /* 在内容之上、吸顶页眉(10)之下 */
+}
+
+.morph-particle {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: center;
+  /* 与 .hero-subtitle 同步：字体、大小、加粗、颜色 */
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--color-text);
+  font-family: inherit;
+  white-space: pre;
+  will-change: transform, opacity;
+}
+
+/* ===== 通用区块 ===== */
+/* 与首屏等高：窗口最大化时每个模块占满一屏（减去 60px 吸顶页眉） */
+.section {
+  min-height: calc(100vh - 60px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 3.5rem 0;
+  background: var(--tint-middle); /* 中间色：区分模块 */
+}
+
+/* 第二模块：高度 = 1 视口，内容（网格）垂直居中。
+   窗口最大化、第二/三模块交界线位于屏幕底部（features 顶部抵达视口顶部，
+   rect.top = 0，即 p = 1）时，网格居中 → 图片位于上下居中位置；
+   副标题在其上方、文本内容在其下方（整体相对原位置上移）。
+   粒子动画按帧读取 h3 位置，移动副标题不影响特殊效果。 */
+#features {
+  min-height: 100vh;
+  justify-content: center;
+  padding: 3.5rem 0;
+}
+
+/* 第二模块容器满宽，左右内边距 = 网格间距 1.5rem，
+   使左右图片与页面边界的距离 = 相邻图片间距。 */
+#features .container {
+  max-width: none;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+.section-alt {
+  background: var(--color-section-alt);
+}
+
+.section-title {
+  text-align: center;
+  font-size: 1.75rem;
+  margin-bottom: 2rem;
+}
+
+/* 特性卡片 */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  padding: 1.5rem;
+  border: none; /* 删除边框 */
+  background: transparent; /* 移除图片后的透明边框 */
+}
+
+.card h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1.75rem; /* 与原主标题相同 */
+  text-align: center; /* 居中 */
+}
+
+/* 卡片图片：无描边边框，四角内弧度 10px。
+   满卡宽（抵消卡片左右内边距），使相邻图片间距 = 网格间距 1.5rem。 */
+.card-img {
+  display: block;
+  width: calc(100% + 3rem);
+  height: auto;
+  margin: 1rem -1.5rem;
+  border: none;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.card p {
+  color: var(--color-muted);
+  font-size: 0.95rem; /* 恢复原来大小 */
+}
+
+/* ===== 副图悬停切换：略微放大 + 淡出/淡入过渡 =====
+   鼠标移入切换为副图（data-hover-src），移出还原原图。 */
+img[data-hover-src] {
+  transition: transform .35s ease, opacity .2s ease;
+  will-change: transform, opacity;
+}
+img[data-hover-src].is-hover {
+  transform: scale(1.05); /* 略微放大 */
+}
+img[data-hover-src].img-swap--out {
+  opacity: 0; /* 换源瞬间的淡出 */
+}
+
+/* 产品页及其子页（.section--wide）：悬停放大效果增强。
+   仅作用于产品系列页面的图片，首页三大支柱、关于页等保持原 1.05 幅度 */
+.section--wide img[data-hover-src].is-hover {
+  transform: scale(1.15); /* 放大效果增大（全局默认为 1.05） */
+  position: relative;
+  z-index: 1; /* 放大幅度变大后浮于相邻卡片之上，左右过渡对称 */
+}
+
+.about-text {
+  max-width: 640px;
+  margin: 0 auto;
+  text-align: center;
+  color: var(--color-muted);
+}
+
+/* ===== 按钮 ===== */
+.btn {
+  display: inline-block;
+  padding: 0.7rem 1.4rem;
+  border: none; /* 移除按钮默认描边（如 contact 发送留言按钮的白色描边） */
+  border-radius: var(--radius);
+  text-decoration: none;
+  font-weight: 500;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--color-primary-dark);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+/* ===== 页脚 ===== */
+.site-footer {
+  border-top: 1px solid var(--color-border);
+  padding: 1.5rem 0;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* ===== 响应式 ===== */
+@media (max-width: 640px) {
+  .nav {
+    display: none;
+    position: absolute;
+    top: 60px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    background: rgba(20, 28, 46, 0.95);
+    border-bottom: 1px solid var(--color-border);
+    padding: 1rem 1.25rem;
+    gap: 1rem;
+  }
+
+  .nav.open {
+    display: flex;
+  }
+
+  .nav-toggle {
+    display: flex;
+  }
+
+  /* 移动端隐藏页眉语言切换，保留页脚的，避免与汉堡按钮挤占 */
+  .lang-switch--header {
+    display: none;
+  }
+
+  .footer-inner {
+    justify-content: center;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ===== 多页面：导航当前页 ===== */
+.nav a.is-current {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+/* ===== 页眉「产品」下拉子导航 ===== */
+/* 容器：包裹「产品」链接与其子菜单，作为悬停 / 定位参照 */
+.nav-item--has-sub {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+/* 扩大「产品」的悬停接触范围：透明热区四周外扩（不占布局），
+   向下覆盖页眉剩余高度并延伸到子菜单上沿，
+   鼠标从链接移向子菜单途中不脱离悬停，子菜单不闪退 */
+.nav-item--has-sub::before {
+  content: "";
+  position: absolute;
+  top: -1rem;
+  bottom: -1.25rem;
+  left: -0.35rem;
+  right: -0.35rem;
+}
+/* 主导航「产品」链接保持在热区之上（热区为绝对定位，默认会盖住链接）：
+   点击「产品」仍直达原产品页；悬停展开子导航与链接跳转互不影响 */
+.nav-item--has-sub > a {
+  position: relative;
+  z-index: 1;
+}
+.nav-submenu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: 0.4rem;
+  min-width: 11rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.45rem;
+  background: rgba(20, 28, 46, 0.95);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  z-index: 20;
+  /* 隐藏改用透明度 + 可见性（占位为绝对定位，无布局影响）：
+     收起前留 0.25s 缓冲，鼠标短暂移出不会立即消失，缓冲期内仍可点击 */
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease, visibility 0s linear 0.25s,
+    pointer-events 0s linear 0.25s;
+}
+/* 桥接子菜单与「产品」之间 0.4rem 空隙，下移路径始终处于悬停链内 */
+.nav-submenu::before {
+  content: "";
+  position: absolute;
+  top: -0.4rem;
+  left: 0;
+  right: 0;
+  height: 0.4rem;
+}
+/* 悬停 / 聚焦 / 展开时显示（桌面）：立即出现、无延迟 */
+.nav-item--has-sub:hover > .nav-submenu,
+.nav-item--has-sub:focus-within > .nav-submenu,
+.nav-item--has-sub.is-open > .nav-submenu {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity 0.15s ease, visibility 0s linear 0s,
+    pointer-events 0s linear 0s;
+}
+/* 子菜单链接：沿用页眉导航链接风格（muted → primary on hover） */
+.nav-submenu a {
+  color: var(--color-muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+  transition: background 0.2s, color 0.2s;
+}
+.nav-submenu a:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--color-primary);
+}
+.nav-submenu a.is-current {
+  color: var(--color-text);
+  font-weight: 600;
+}
+/* 移动端：子菜单随展开的导航内联展开，不再浮动 */
+@media (max-width: 640px) {
+  .nav-item--has-sub {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  /* 移动端无悬停，移除桌面端的热区外扩 */
+  .nav-item--has-sub::before {
+    content: none;
+  }
+  .nav-submenu {
+    position: static;
+    margin-top: 0.25rem;
+    min-width: 0;
+    padding: 0 0 0 1rem;
+    background: transparent;
+    border: none;
+    /* 随导航展开即时显示：不渐变、不留缓冲、无桥接热区 */
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transition: none;
+  }
+  .nav.open .nav-item--has-sub .nav-submenu {
+    display: flex;
+  }
+}
+
+/* ===== 页面首屏（标题滚动拆分） ===== */
+.page-hero {
+  position: relative; /* 作为首屏特效层的定位参照 */
+  min-height: calc(100vh - 60px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem 0;
+  overflow: hidden;
+  background: transparent; /* 让贯通整夜的渐变直接显现 */
+}
+
+/* 首屏背景多边形特效层：自底部中央向上辐射的小型多边形，颜色同主标题 */
+.hero-sparkle {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+.hero-sparkle svg {
+  position: absolute;
+}
+.hero-sparkle path {
+  fill: var(--color-text); /* 与主标题颜色一致 */
+}
+/* 首屏建立层叠上下文：特效层置后（z-index:-1），正文/标题自然居上，
+   不改变 .hero-bottom 等原有绝对定位锚点，副标题与按钮位置保持原样。 */
+.hero,
+.page-hero:not(.page-hero--banner) {
+  isolation: isolate;
+}
+
+.page-hero .container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.page-subtitle {
+  color: var(--color-muted);
+  font-size: 1.25rem;
+  margin: 0;
+}
+
+/* ===== 通用宽容器（产品等满宽网格） ===== */
+.section--wide .container {
+  max-width: none;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+/* ===== 产品区块标题 ===== */
+.block-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 2.5rem 0 1.5rem;
+  padding-left: 1.5rem;
+}
+.block-title:first-child {
+  margin-top: 0;
+}
+
+/* ===== 关于：正文与价值观 ===== */
+.prose {
+  max-width: 720px;
+  margin: 0 auto;
+}
+.prose p {
+  font-size: 1.125rem;
+  line-height: 1.9;
+  color: var(--color-text);
+}
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem;
+}
+.value {
+  text-align: center;
+}
+.value h3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+.value p {
+  color: var(--color-muted);
+  font-size: 0.95rem;
+}
+
+/* ===== 联系：信息 + 表单 ===== */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 2.5rem;
+  align-items: stretch; /* 文本与地图同层等高 */
+}
+.contact-info dl {
+  margin: 0;
+}
+.contact-info dt {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-muted);
+  margin-top: 1.25rem;
+}
+.contact-info dt:first-child {
+  margin-top: 0;
+}
+.contact-info dd {
+  margin: 0.25rem 0 0;
+  font-size: 1.125rem;
+}
+.contact-info dd a {
+  color: var(--color-text);
+  text-decoration: none;
+  border-bottom: 1px solid var(--color-border);
+}
+.contact-info dd a:hover {
+  color: var(--color-primary);
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  font: inherit;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--color-text);
+  transition: border-color 0.2s;
+}
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+.contact-form textarea {
+  resize: vertical;
+}
+
+/* ===== 联系：地图模块（高德地图引擎） ===== */
+/* 作为栏目右侧的同层网格项，高度随栏目自动拉伸等高 */
+.amap-container {
+  width: 100%;
+  min-height: 300px;
+  border: none;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--color-section-alt);
+}
+.amap-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--color-muted);
+  font-size: 0.95rem;
+}
+
+/* ===== 联系：右侧固定悬浮社交栏（黑白图标 + 悬停弹出二维码） ===== */
+.social-rail {
+  position: fixed;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.6rem 0.45rem;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid #000;
+  border-right: none;
+  border-radius: 10px 0 0 10px;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.18);
+}
+.social-rail__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: #000;            /* 黑白图标 */
+  background: #fff;
+  border: 1px solid #000;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.social-rail__item:hover,
+.social-rail__item:focus {
+  background: #000;       /* 悬停反色 */
+  color: #fff;
+  outline: none;
+}
+.social-rail__icon {
+  font-size: 20px;
+}
+/* 二维码弹窗：出现在图标左侧 */
+.social-rail__qr {
+  position: absolute;
+  right: calc(100% + 12px);
+  top: 50%;
+  transform: translateY(-50%) scale(0.9);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  background: #fff;
+  border: 1px solid #000;
+  border-radius: 8px;
+  padding: 8px 8px 6px;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.22);
+  pointer-events: none;
+  text-align: center;
+}
+.social-rail__qr img {
+  display: block;
+  width: 160px;
+  height: 160px;
+  object-fit: contain;
+}
+.social-rail__qr-cap {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.8rem;
+  color: #000;
+}
+/* 弹窗指向图标的小箭头 */
+.social-rail__qr::after {
+  content: "";
+  position: absolute;
+  right: -7px;
+  top: 50%;
+  transform: translateY(-50%);
+  border-style: solid;
+  border-width: 7px 0 7px 7px;
+  border-color: transparent transparent transparent #000;
+}
+.social-rail__item:hover .social-rail__qr,
+.social-rail__item:focus .social-rail__qr {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(-50%) scale(1);
+}
+
+/* 折叠变体（其它页面）：默认向右隐藏，仅露出把手；鼠标移近时滑出 */
+.social-rail {
+  transition: transform 0.3s ease;
+}
+.social-rail--collapsed {
+  transform: translateY(-50%) translateX(100%); /* 整体向右隐藏 */
+}
+.social-rail--collapsed:hover,
+.social-rail--collapsed:focus-within {
+  transform: translateY(-50%) translateX(0);    /* 滑出显示 */
+}
+/* 把手：折叠时露出的触发区（黑色竖条 + 白色箭头） */
+.social-rail--collapsed::before {
+  content: "";
+  position: absolute;
+  left: -26px;
+  top: 50%;
+  width: 26px;
+  height: 72px;
+  background: #000;
+  border-radius: 8px 0 0 8px;
+  transform: translateY(-50%);
+}
+.social-rail--collapsed::after {
+  content: "";
+  position: absolute;
+  left: -17px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-left: 2px solid #fff;
+  border-bottom: 2px solid #fff;
+  transform: translateY(-50%) rotate(45deg);
+}
+/* 窄屏：缩小悬浮栏，避免遮挡内容 */
+@media (max-width: 640px) {
+  .social-rail {
+    padding: 0.4rem 0.3rem;
+    gap: 0.35rem;
+  }
+  .social-rail__item {
+    width: 32px;
+    height: 32px;
+  }
+  .social-rail__icon {
+    font-size: 16px;
+  }
+  .social-rail__qr img {
+    width: 120px;
+    height: 120px;
+  }
+}
+.form-note {
+  font-size: 0.85rem;
+  color: var(--color-muted);
+  margin: 0;
+}
+
+/* ===== 第三模块：多图轮播 ===== */
+/* 模块上下边界占满整个页面（窗口最大化时） */
+.gallery-section {
+  min-height: 100vh;
+  padding: 3.5rem 0;
+  background: transparent; /* 还原夜色渐变贯通，不再以浅色层区分 */
+}
+.gallery {
+  position: relative;
+  margin-top: 1.5rem;
+}
+.gallery-viewport {
+  overflow: hidden; /* 隐藏滑动条 */
+  width: 100%;
+}
+.gallery-track {
+  --gallery-gap: 1rem;       /* 左/中/右缝隙统一宽度 */
+  display: flex;
+  gap: var(--gallery-gap);
+  /* 左右内边距 = 缝隙宽度，使首尾图与左右视口边的留白
+     与图块之间的缝隙保持等宽（左/中/右一致） */
+  padding: 0 var(--gallery-gap);
+  transition: transform 0.5s ease;
+  will-change: transform;
+}
+/* 子模块：加宽、减高；图片填满整个子模块（半透明框架已移除） */
+.gallery-tile {
+  flex: 0 0 auto;
+  height: 55vh;              /* 减高（原 75vh） */
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+}
+/* 图片填满整个子模块（扩展至原半透明框架大小） */
+.gallery-tile img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 10px;
+}
+/* 不同尺寸拼接（加宽：原 820/600/440） */
+.gallery-tile--lg { width: min(960px, 70vw); }
+.gallery-tile--md { width: min(760px, 58vw); }
+.gallery-tile--sm { width: min(620px, 46vw); }
+
+/* 左右按钮：复刻现有按钮样式语言（无边框、继承字体、圆角、主色高亮） */
+.gallery-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: none;
+  font-family: inherit;
+  font-size: 1.5rem;
+  line-height: 1;
+  border-radius: var(--radius);
+  background: rgba(20, 28, 46, 0.85);
+  color: var(--color-text);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  z-index: 2;
+}
+.gallery-btn:hover {
+  background: var(--color-primary);
+  color: #fff;
+}
+.gallery-btn--prev { left: 0.75rem; }
+.gallery-btn--next { right: 0.75rem; }
+
+@media (max-width: 640px) {
+  .gallery-tile { height: 45vh; }
+}
+
+/* ===== 公司简介与名片模块（第二与第三模块之间） ===== */
+/* 还原夜色渐变贯通：模块本身透明，去色底图下沉到子模块内作背景 */
+.intro-section {
+  --intro-gap: 1.5rem;      /* 左/中/右非子模块空隙统一宽度 */
+  position: relative;
+  min-height: 100vh;        /* 规则6：模块上下边界占满整屏 */
+  overflow: hidden;
+  background: transparent;   /* 还原整夜渐变，不再以浅色层区分 */
+}
+
+/* 容器满宽：左右内边距 = 网格间距，使左/中/右空隙宽度一致 */
+.intro-section .container {
+  max-width: none;
+  padding-left: var(--intro-gap);
+  padding-right: var(--intro-gap);
+}
+
+/* 左右两个子模块：加宽（满宽）减高，左/中/右空隙等宽 */
+.intro-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--intro-gap);
+  align-items: center;
+}
+
+/* 子模块：去色图作背景，暗色叠层保证文字可读；加宽减高 */
+.intro-frame {
+  position: relative;
+  padding: 2.5rem;
+  background: rgba(12, 18, 32, 0.55); /* 暗色底，保证文字可读 */
+  border-radius: var(--radius);
+  height: 50vh;              /* 减高（原 2/3 视口高） */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+/* 去色图背景：伪元素承载图片并灰度化、弱化 */
+.intro-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("../pictures/hardware.jpg"); /* 可修改：去色底图路径 */
+  background-size: cover;
+  background-position: center;
+  filter: grayscale(100%);
+  opacity: 0.22;
+  z-index: 0;
+}
+/* 子模块内容置于去色底图之上 */
+.intro-frame > * {
+  position: relative;
+  z-index: 1;
+}
+.intro-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  text-align: left;          /* 文本向左靠 */
+}
+.intro-text {
+  color: var(--color-text);
+  font-size: 1rem;
+  line-height: 1.8;
+  text-align: left;          /* 文本向左靠 */
+  margin: 0 0 0.5rem;
+}
+.intro-actions {
+  margin-top: 1.5rem;
+  text-align: left;
+}
+
+@media (max-width: 640px) {
+  .intro-split { grid-template-columns: 1fr; }
+  .intro-frame { height: auto; } /* 窄屏：解除固定高，避免堆叠溢出 */
+}
+
+/* ===== 页面底部导航（跟随视口，快捷跳转各模块） ===== */
+/* 整体上移、向右靠边（预留约一个按钮宽度），浅色背景包裹所有按钮 */
+.bottom-nav {
+  position: fixed;                /* 钉在视口右下，随页面滚动常驻 */
+  right: 3rem;                    /* 距右边一个按钮宽度 */
+  bottom: 1rem;                   /* 整体上移 */
+  z-index: 9;                     /* 内容之上、吸顶页眉(10)之下 */
+  display: inline-flex;           /* 紧凑包裹所有按钮 */
+  gap: 0.5rem;
+  padding: 0.4rem;
+  background: rgba(255, 255, 255, 0.08); /* 浅色背景，包裹所有底部按钮 */
+  border: none;                   /* 底部导航无边框 */
+  border-radius: var(--radius);
+}
+/* JS 注入副标题按钮的容器：让其内部按钮也继承相同间隔，
+   否则父级 gap 不会作用到 span 内部，副标题按钮会贴在一起（间隔 0）。 */
+[data-products-nav-slot] {
+  display: inline-flex;
+  gap: 0.5rem;
+}
+/* 按钮：较背景略深的半透明夜色，边框较按钮颜色更深。
+   统一外框尺寸 + 等间隔：不论字符多少，每个按钮外框大小一致，
+   间距由 .bottom-nav 的 gap 控制。后续所有底部导航沿用此规则。 */
+.bottom-nav-btn {
+  display: inline-flex;          /* 居中文字，便于统一尺寸 */
+  align-items: center;
+  justify-content: center;
+  min-width: 5.5rem;             /* 固定最小宽度：短/长标签外框统一 */
+  padding: 0.35rem 0.9rem;
+  border: 1px solid rgba(12, 18, 32, 0.85); /* 较按钮颜色更深的边框 */
+  border-radius: var(--radius);
+  background: rgba(20, 28, 46, 0.45);       /* 较背景颜色略深 */
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 0.85rem;
+  text-align: center;
+  white-space: nowrap;           /* 不换行，避免长文本撑高外框 */
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.bottom-nav-btn:hover {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+/* 底部导航常驻时：首屏 CTA 上移避让、页脚留出底部空间 */
+body:has(.bottom-nav) .hero-bottom { bottom: 3.75rem; }
+.site-footer--bottom-nav { padding-bottom: 4rem; }
+
+/* ===== About 企业介绍模块：图文交替 ===== */
+/* 整屏高度、垂直居中；背景用中间色/浅色交替区分模块（规则 5/6） */
+.about-module {
+  min-height: calc(100vh - 60px);
+  display: flex;
+  align-items: center;
+  padding: 3.5rem 0;
+  background: var(--tint-middle);
+}
+.about-module--alt {
+  background: var(--color-section-alt);
+}
+.about-module__inner {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+/* 偶数模块：图文顺序对调（图右文左） */
+.about-module--reverse .about-module__inner {
+  flex-direction: row-reverse;
+}
+.about-module__media {
+  flex: 0 0 55%;
+  margin: 0;
+}
+.about-module__media img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: none;        /* 图片无边框 */
+  border-radius: var(--radius);
+}
+.about-module__text {
+  flex: 1;
+}
+.about-module__text h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+.about-module__text p {
+  color: var(--color-muted);
+  font-size: 1.05rem;
+  line-height: 1.9;
+}
+/* 窄屏：图文纵向堆叠 */
+@media (max-width: 720px) {
+  .about-module__inner,
+  .about-module--reverse .about-module__inner {
+    flex-direction: column;
+  }
+  .about-module__media {
+    flex: none;
+    width: 100%;
+  }
+}
+
+/* ===== Products 首屏 Banner 轮播 ===== */
+.page-hero--banner {
+  position: relative;        /* 作为轮播绝对定位的参照 */
+  padding: 0;                /* banner 贴满模块边界 */
+}
+
+.banner-carousel {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  outline: none;
+}
+
+.banner-track {
+  position: absolute;
+  inset: 0;
+}
+
+.banner-slide {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.banner-slide.is-active {
+  opacity: 1;
+}
+
+.banner-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border: none;       /* 图片无边框 */
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* 标题/副标题叠层 + 可读性 scrim */
+.banner-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.28) 0%,
+    rgba(0, 0, 0, 0.10) 40%,
+    rgba(0, 0, 0, 0.45) 100%
+  );
+}
+
+.banner-overlay .container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.banner-overlay .logo-main--xl {
+  color: #fff;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
+}
+
+.banner-overlay .page-subtitle {
+  color: #fff;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.55);
+}
+
+/* 圆点导航 */
+.banner-dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 1.25rem;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.banner-dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: none;            /* 复刻现有按钮：无边框 */
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.banner-dot:hover {
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.banner-dot.is-active {
+  background: #fff;
+  transform: scale(1.2);
+}
+
+/* 左右箭头 */
+.banner-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;            /* 复刻现有按钮：无边框 */
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+  font-size: 1.5rem;
+  line-height: 1;
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.banner-arrow:hover {
+  background: rgba(255, 255, 255, 0.42);
+}
+
+.banner-arrow--prev { left: 1rem; }
+.banner-arrow--next { right: 1rem; }
+
+/* 翻页箭头校准：以 CSS 绘制几何居中箭头，替代字形偏移的 ‹ ›
+   颜色随 currentColor 跟随按钮基础/悬停状态。 */
+.gallery-btn::after,
+.banner-arrow::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-style: solid;
+  border-color: currentColor;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+.gallery-btn--prev::after,
+.banner-arrow--prev::after {
+  border-width: 0 0 2px 2px; /* 左+下两边 → 指向左 */
+}
+.gallery-btn--next::after,
+.banner-arrow--next::after {
+  border-width: 2px 2px 0 0; /* 上+右两边 → 指向右 */
+}
+
+/* 窄屏：箭头缩小、靠近边缘 */
+@media (max-width: 640px) {
+  .banner-arrow {
+    width: 36px;
+    height: 36px;
+    font-size: 1.25rem;
+  }
+  .banner-arrow--prev { left: 0.5rem; }
+  .banner-arrow--next { right: 0.5rem; }
+  .banner-dots { bottom: 0.75rem; }
+}
+
+/* ===== Products 产品栏目：配图大小/分布同化 + 文字左靠 ===== */
+/* 拉链系列(3 张)与五金配件(1 张)使用同一固定列网格，
+   使五金配图与拉链配图等宽、占据相同的左起单元格。
+   每行最多 5 张；图片 width 满卡、height:auto 保留原比例(3:2)。 */
+.section--wide .features-grid {
+  grid-template-columns: repeat(5, 1fr);
+}
+
+/* 卡片去掉左右内边距，让文字与图片共享同一条左边缘（右缘亦齐平） */
+.section--wide .card {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.section--wide .card-img {
+  height: auto; /* 保留原图片比例，按宽度等比缩放 */
+  margin: 1rem 0; /* 取消左右负边距，图片与卡片/文字左缘对齐 */
+  width: 100%;
+}
+
+/* 配图搭配的文字（卡片标题/描述）统一向左靠 */
+.section--wide .card h3 {
+  text-align: left;
+  font-size: 1.2rem; /* 副标题减小到 1.2rem */
+}
+.section--wide .card p {
+  text-align: left;
+}
+/* 主标题(block-title)与副标题(卡片 h3)文字大小对调；
+   :not(.gallery-section) 排除首页精选栏目的 block-title */
+.section--wide:not(.gallery-section) .block-title {
+  font-size: 2rem; /* 主标题增大到 2rem */
+}
+
+@media (max-width: 1100px) {
+  .section--wide .features-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+@media (max-width: 900px) {
+  .section--wide .features-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 620px) {
+  .section--wide .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 400px) {
+  .section--wide .features-grid {
+    grid-template-columns: 1fr;
+  }
+}
