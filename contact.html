@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="BDzipper — 联系" />
+  <title data-i18n="meta.title.contact">BDzipper · 联系</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="icon" href="data:," />
+</head>
+<body data-i18n-title="meta.title.contact">
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <nav class="nav">
+        <a href="index.html" data-i18n="nav.home">首页</a>
+        <a href="products.html" data-i18n="nav.products">产品</a>
+        <a href="about.html" data-i18n="nav.about">关于</a>
+        <a href="contact.html" class="is-current" data-i18n="nav.contact">联系</a>
+      </nav>
+      <a class="header-title" href="index.html" data-logo data-anim="assemble">
+        <span class="logo-main logo-main--sm" data-logo-main="BDzipper">BDzipper</span>
+      </a>
+      <div class="header-actions">
+        <div class="lang-switch lang-switch--header" role="group" aria-label="语言切换">
+          <button class="lang-btn" data-lang="zh" aria-pressed="true">中文</button>
+          <button class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button class="nav-toggle" aria-label="切换菜单" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-hero" data-logo data-sparkle-seed="37">
+    <!-- 首屏 A 区（0–20%）：去色实物图片背景（图片路径可改）；
+         下半部分的 1/3（约 13.3%–20%）叠加波点过渡蒙版，波点置于图片之上 -->
+    <div class="hero-zone-media" aria-hidden="true">
+      <div class="hero-zone-fade"></div>
+      <canvas></canvas>
+    </div>
+    <!-- AB 整段颜色滤镜：与背景色相同（夜色三色半透明），替换背景图不影响该滤镜 -->
+    <div class="hero-zone-tint" aria-hidden="true"></div>
+    <!-- 首屏 B 区（20–40%）：纯色背景（透出 body 贯通渐变） -->
+    <div class="hero-zone-b" aria-hidden="true"></div>
+    <div class="container">
+      <h1 class="logo-main logo-main--xl" data-i18n="contact.title">联系</h1>
+      <!-- 副标题 + 箭头：与 index 首屏同步，钉在首屏可视最底部 -->
+      <div class="hero-bottom">
+        <p class="page-subtitle" data-i18n="contact.subtitle">欢迎咨询合作</p>
+        <a class="scroll-cue" href="#content" aria-label="开始浏览" data-i18n-aria="hero.cta">
+          <span class="scroll-cue__arrow"><span class="scroll-cue__chevron"></span></span>
+          <span class="scroll-cue__arrow"><span class="scroll-cue__chevron"></span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="content">
+    <div class="container contact-grid">
+      <div class="contact-info">
+        <dl>
+          <dt data-i18n="contact.email.label">邮箱</dt>
+          <dd><a href="mailto:hello@bdzipper.com" data-i18n="contact.email.value">barrychen@bdzipper.com</a></dd>
+          <dt data-i18n="contact.phone.label">电话</dt>
+          <dd data-i18n="contact.phone.value">+86 132-4947-4767</dd>
+          <dt data-i18n="contact.address.label">地址</dt>
+          <dd data-i18n="contact.address.value">中国 · 东莞市</dd>
+        </dl>
+      </div>
+      <div id="amapContainer" class="amap-container" aria-label="公司位置地图"></div>
+    </div>
+  </section>
+
+  <!-- 右侧固定悬浮社交栏：黑白图标，悬停弹出所属二维码（二维码路径可在 pictures/ 中替换） -->
+  <aside class="social-rail" aria-label="社交媒体">
+    <a class="social-rail__item" href="#" aria-label="WeChat">
+      <i class="social-rail__icon fa-brands fa-weixin" aria-hidden="true"></i>
+      <span class="social-rail__qr">
+        <img src="pictures/qrcode-wechat.svg" alt="WeChat 二维码" />
+        <span class="social-rail__qr-cap">WeChat</span>
+      </span>
+    </a>
+    <a class="social-rail__item" href="#" aria-label="WhatsApp">
+      <i class="social-rail__icon fa-brands fa-whatsapp" aria-hidden="true"></i>
+      <span class="social-rail__qr">
+        <img src="pictures/qrcode-whatsapp.svg" alt="WhatsApp 二维码" />
+        <span class="social-rail__qr-cap">WhatsApp</span>
+      </span>
+    </a>
+    <a class="social-rail__item" href="#" aria-label="Instagram">
+      <i class="social-rail__icon fa-brands fa-instagram" aria-hidden="true"></i>
+      <span class="social-rail__qr">
+        <img src="pictures/qrcode-instagram.svg" alt="Instagram 二维码" />
+        <span class="social-rail__qr-cap">Instagram</span>
+      </span>
+    </a>
+    <a class="social-rail__item" href="#" aria-label="LinkedIn">
+      <i class="social-rail__icon fa-brands fa-linkedin" aria-hidden="true"></i>
+      <span class="social-rail__qr">
+        <img src="pictures/qrcode-linkedin.svg" alt="LinkedIn 二维码" />
+        <span class="social-rail__qr-cap">LinkedIn</span>
+      </span>
+    </a>
+    <a class="social-rail__item" href="#" aria-label="Twitter">
+      <i class="social-rail__icon fa-brands fa-twitter" aria-hidden="true"></i>
+      <span class="social-rail__qr">
+        <img src="pictures/qrcode-twitter.svg" alt="Twitter 二维码" />
+        <span class="social-rail__qr-cap">Twitter</span>
+      </span>
+    </a>
+    <a class="social-rail__item" href="#" aria-label="Facebook">
+      <i class="social-rail__icon fa-brands fa-facebook" aria-hidden="true"></i>
+      <span class="social-rail__qr">
+        <img src="pictures/qrcode-facebook.svg" alt="Facebook 二维码" />
+        <span class="social-rail__qr-cap">Facebook</span>
+      </span>
+    </a>
+    <a class="social-rail__item" href="#" aria-label="YouTube">
+      <i class="social-rail__icon fa-brands fa-youtube" aria-hidden="true"></i>
+      <span class="social-rail__qr">
+        <img src="pictures/qrcode-youtube.svg" alt="YouTube 二维码" />
+        <span class="social-rail__qr-cap">YouTube</span>
+      </span>
+    </a>
+    <a class="social-rail__item" href="#" aria-label="TikTok">
+      <i class="social-rail__icon fa-brands fa-tiktok" aria-hidden="true"></i>
+      <span class="social-rail__qr">
+        <img src="pictures/qrcode-tiktok.svg" alt="TikTok 二维码" />
+        <span class="social-rail__qr-cap">TikTok</span>
+      </span>
+    </a>
+  </aside>
+
+  <nav class="bottom-nav" aria-label="页面快捷导航" data-products-nav>
+    <a class="bottom-nav-btn" href="#top" data-i18n="bottomnav.top">顶部</a>
+    <span data-products-nav-slot></span>
+    <a class="bottom-nav-btn" href="#bottom" data-i18n="bottomnav.bottom">底部</a>
+  </nav>
+
+  <footer class="site-footer site-footer--bottom-nav" id="bottom">
+    <div class="container footer-inner">
+      <p data-i18n="footer.copyright">&copy; 2026 BDzipper. 保留所有权利.</p>
+      <div class="lang-switch lang-switch--footer" role="group" aria-label="语言切换">
+        <button class="lang-btn" data-lang="zh" aria-pressed="true">中文</button>
+        <button class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/hero-sparkle.js"></script>
+  <script src="js/hero-dotmask.js"></script>
+  <script src="js/logo-anim.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/products-subnav.js"></script>
+  <script src="js/products-nav.js"></script>
+  <!-- 高德地图配置：使用前请将 key 与 securityJsCode 替换为你自己的；
+       仅在配置真实 Key 后才动态加载高德脚本，避免占位 Key 时加载外部脚本影响页眉。 -->
+  <script>
+    window.AMAP_CONFIG = { key: "YOUR_AMAP_KEY", securityJsCode: "YOUR_SECURITY_CODE" };
+  </script>
+  <script src="js/contact-map.js"></script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="BDzipper — 关于" />
+  <title data-i18n="meta.title.about">BDzipper · 关于</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="icon" href="data:," />
+</head>
+<body data-i18n-title="meta.title.about">
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <nav class="nav">
+        <a href="index.html" data-i18n="nav.home">首页</a>
+        <a href="products.html" data-i18n="nav.products">产品</a>
+        <a href="about.html" class="is-current" data-i18n="nav.about">关于</a>
+        <a href="contact.html" data-i18n="nav.contact">联系</a>
+      </nav>
+      <a class="header-title" href="index.html" data-logo data-anim="assemble">
+        <span class="logo-main logo-main--sm" data-logo-main="BDzipper">BDzipper</span>
+      </a>
+      <div class="header-actions">
+        <div class="lang-switch lang-switch--header" role="group" aria-label="语言切换">
+          <button class="lang-btn" data-lang="zh" aria-pressed="true">中文</button>
+          <button class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button class="nav-toggle" aria-label="切换菜单" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-hero" data-logo data-sparkle-seed="23">
+    <!-- 首屏 A 区（0–20%）：去色实物图片背景（图片路径可改）；
+         下半部分的 1/3（约 13.3%–20%）叠加波点过渡蒙版，波点置于图片之上 -->
+    <div class="hero-zone-media" aria-hidden="true">
+      <div class="hero-zone-fade"></div>
+      <canvas></canvas>
+    </div>
+    <!-- AB 整段颜色滤镜：与背景色相同（夜色三色半透明），替换背景图不影响该滤镜 -->
+    <div class="hero-zone-tint" aria-hidden="true"></div>
+    <!-- 首屏 B 区（20–40%）：纯色背景（透出 body 贯通渐变） -->
+    <div class="hero-zone-b" aria-hidden="true"></div>
+    <div class="container">
+      <h1 class="logo-main logo-main--xl" data-i18n="about.title">关于</h1>
+      <!-- 副标题 + 箭头：与 index 首屏同步，钉在首屏可视最底部 -->
+      <div class="hero-bottom">
+        <p class="page-subtitle" data-i18n="about.subtitle">专注拉链与五金的小型制造企业</p>
+        <a class="scroll-cue" href="#content" aria-label="开始浏览" data-i18n-aria="hero.cta">
+          <span class="scroll-cue__arrow"><span class="scroll-cue__chevron"></span></span>
+          <span class="scroll-cue__arrow"><span class="scroll-cue__chevron"></span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 企业介绍模块：图文交替，不同角度介绍企业 -->
+  <section class="about-module" id="content">
+    <div class="about-module__inner">
+      <figure class="about-module__media">
+        <img src="pictures/quality.jpg" alt="企业简介" width="600" height="400" loading="lazy" data-hover-src="pictures/metal-zipper.jpg" data-c-img="quality" />
+      </figure>
+      <div class="about-module__text">
+        <h2 data-i18n="about.s1.title" data-nav-subtitle>企业简介</h2>
+        <p data-i18n="about.s1.desc">BDzipper 是一家专注拉链与五金配件研发、生产与销售的小型制造企业。依托多年行业经验，我们以稳定品质、灵活定制与负责售后，为服装、箱包、户外等行业客户提供可靠方案。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-module about-module--reverse about-module--alt">
+    <div class="about-module__inner">
+      <figure class="about-module__media">
+        <img src="pictures/metal-zipper.jpg" alt="工艺与产品" width="600" height="400" loading="lazy" data-hover-src="pictures/resin-zipper.jpg" data-c-img="metal" />
+      </figure>
+      <div class="about-module__text">
+        <h2 data-i18n="about.s2.title" data-nav-subtitle>工艺与产品</h2>
+        <p data-i18n="about.s2.desc">涵盖金属、树脂、尼龙拉链与各类五金配件，从选材、成型到组装严格把控每一道工序，确保每批产品经久耐用、细节到位。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-module">
+    <div class="about-module__inner">
+      <figure class="about-module__media">
+        <img src="pictures/sales.jpg" alt="服务与客户" width="600" height="400" loading="lazy" data-hover-src="pictures/service.jpg" data-c-img="sales" />
+      </figure>
+      <div class="about-module__text">
+        <h2 data-i18n="about.s3.title" data-nav-subtitle>服务与客户</h2>
+        <p data-i18n="about.s3.desc">服务覆盖服装、箱包、户外、家居等行业，支持小批量灵活定制与 LOGO 定制；售后快速响应，问题不推诿，全程跟进。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-module about-module--reverse about-module--alt">
+    <div class="about-module__inner">
+      <figure class="about-module__media">
+        <img src="pictures/service.jpg" alt="企业理念" width="600" height="400" loading="lazy" data-hover-src="pictures/sales.jpg" data-c-img="service" />
+      </figure>
+      <div class="about-module__text">
+        <h2 data-i18n="about.s4.title" data-nav-subtitle>企业理念</h2>
+        <p data-i18n="about.s4.desc">坚持小而精，以匠心做每一件产品。规模小但专注，灵活响应每一份需求，用稳定的品质与负责的态度赢得客户长期信任。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 右侧固定悬浮社交栏（折叠：鼠标移近滑出；悬停图标弹出二维码） -->
+  <aside class="social-rail social-rail--collapsed" aria-label="社交媒体">
+    <a class="social-rail__item" href="#" aria-label="WeChat"><i class="social-rail__icon fa-brands fa-weixin" aria-hidden="true"></i><span class="social-rail__qr"><img src="pictures/qrcode-wechat.svg" alt="WeChat 二维码" /><span class="social-rail__qr-cap">WeChat</span></span></a>
+    <a class="social-rail__item" href="#" aria-label="WhatsApp"><i class="social-rail__icon fa-brands fa-whatsapp" aria-hidden="true"></i><span class="social-rail__qr"><img src="pictures/qrcode-whatsapp.svg" alt="WhatsApp 二维码" /><span class="social-rail__qr-cap">WhatsApp</span></span></a>
+    <a class="social-rail__item" href="#" aria-label="Instagram"><i class="social-rail__icon fa-brands fa-instagram" aria-hidden="true"></i><span class="social-rail__qr"><img src="pictures/qrcode-instagram.svg" alt="Instagram 二维码" /><span class="social-rail__qr-cap">Instagram</span></span></a>
+    <a class="social-rail__item" href="#" aria-label="LinkedIn"><i class="social-rail__icon fa-brands fa-linkedin" aria-hidden="true"></i><span class="social-rail__qr"><img src="pictures/qrcode-linkedin.svg" alt="LinkedIn 二维码" /><span class="social-rail__qr-cap">LinkedIn</span></span></a>
+    <a class="social-rail__item" href="#" aria-label="Twitter"><i class="social-rail__icon fa-brands fa-twitter" aria-hidden="true"></i><span class="social-rail__qr"><img src="pictures/qrcode-twitter.svg" alt="Twitter 二维码" /><span class="social-rail__qr-cap">Twitter</span></span></a>
+    <a class="social-rail__item" href="#" aria-label="Facebook"><i class="social-rail__icon fa-brands fa-facebook" aria-hidden="true"></i><span class="social-rail__qr"><img src="pictures/qrcode-facebook.svg" alt="Facebook 二维码" /><span class="social-rail__qr-cap">Facebook</span></span></a>
+    <a class="social-rail__item" href="#" aria-label="YouTube"><i class="social-rail__icon fa-brands fa-youtube" aria-hidden="true"></i><span class="social-rail__qr"><img src="pictures/qrcode-youtube.svg" alt="YouTube 二维码" /><span class="social-rail__qr-cap">YouTube</span></span></a>
+    <a class="social-rail__item" href="#" aria-label="TikTok"><i class="social-rail__icon fa-brands fa-tiktok" aria-hidden="true"></i><span class="social-rail__qr"><img src="pictures/qrcode-tiktok.svg" alt="TikTok 二维码" /><span class="social-rail__qr-cap">TikTok</span></span></a>
+  </aside>
+
+  <nav class="bottom-nav" aria-label="页面快捷导航" data-products-nav>
+    <a class="bottom-nav-btn" href="#top" data-i18n="bottomnav.top">顶部</a>
+    <span data-products-nav-slot></span>
+    <a class="bottom-nav-btn" href="#bottom" data-i18n="bottomnav.bottom">底部</a>
+  </nav>
+
+  <footer class="site-footer site-footer--bottom-nav" id="bottom">
+    <div class="container footer-inner">
+      <p data-i18n="footer.copyright">&copy; 2026 BDzipper. 保留所有权利.</p>
+      <div class="lang-switch lang-switch--footer" role="group" aria-label="语言切换">
+        <button class="lang-btn" data-lang="zh" aria-pressed="true">中文</button>
+        <button class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/hero-sparkle.js"></script>
+  <script src="js/hero-dotmask.js"></script>
+  <script src="js/logo-anim.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/products-subnav.js"></script>
+  <script src="js/products-nav.js"></script>
+  <script src="js/img-hover.js"></script>
+</body>
+</html>

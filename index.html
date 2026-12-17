@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="BDzipper — 销售 品质 售后" />
+  <title data-i18n="meta.title.home">BDzipper · 首页</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="alternate" hreflang="zh" href="zh/index.html" />
+  <link rel="alternate" hreflang="en" href="en/index.html" />
+  <link rel="icon" href="data:," />
+</head>
+<body data-i18n-title="meta.title.home">
+  <!-- 顶部导航栏 -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <nav class="nav">
+        <a href="index.html" class="is-current" data-i18n="nav.home">首页</a>
+        <a href="products.html" data-i18n="nav.products">产品</a>
+        <a href="about.html" data-i18n="nav.about">关于</a>
+        <a href="contact.html" data-i18n="nav.contact">联系</a>
+      </nav>
+
+      <!-- 页眉中间标题：置顶隐藏，滚动时与第一模块联动合成 -->
+      <a class="header-title" href="index.html" data-logo data-anim="assemble">
+        <span class="logo-main logo-main--sm" data-logo-main="BDzipper">BDzipper</span>
+      </a>
+
+      <div class="header-actions">
+        <!-- 页眉语言切换（就地渲染，不跳转） -->
+        <div class="lang-switch lang-switch--header" role="group" aria-label="语言切换">
+          <button class="lang-btn" data-lang="zh" aria-pressed="true">中文</button>
+          <button class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button class="nav-toggle" aria-label="切换菜单" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 首屏区 -->
+  <section id="hero" class="hero" data-sparkle-seed="11">
+    <!-- 首屏 A 区（0–20%）：去色实物图片背景（图片路径可改）；
+         下半部分的 1/3（首屏约 13.3%–20%）叠加波点过渡蒙版，波点置于图片之上 -->
+    <div class="hero-zone-media" aria-hidden="true">
+      <div class="hero-zone-fade"></div>
+      <canvas></canvas>
+    </div>
+    <!-- AB 整段颜色滤镜：与背景色相同（夜色三色半透明），替换背景图不影响该滤镜 -->
+    <div class="hero-zone-tint" aria-hidden="true"></div>
+    <!-- 首屏 B 区（20–40%）：还原为纯色背景（透出 body 贯通渐变） -->
+    <div class="hero-zone-b" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <div class="hero-logo" data-logo>
+        <h1 class="logo-main logo-main--xl" data-logo-main="BDzipper">BDzipper</h1>
+      </div>
+      <div class="hero-bottom">
+        <p class="hero-subtitle" data-i18n="hero.subtitle">销售 品质 售后</p>
+        <a class="scroll-cue" href="#features" aria-label="开始浏览" data-i18n-aria="hero.cta">
+          <span class="scroll-cue__arrow"><span class="scroll-cue__chevron"></span></span>
+          <span class="scroll-cue__arrow"><span class="scroll-cue__chevron"></span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 三大支柱 -->
+  <section id="features" class="section">
+    <div class="container">
+      <div class="features-grid">
+        <article class="card">
+          <h3 data-i18n="features.item1.title">销售</h3>
+          <img class="card-img" src="pictures/sales.jpg" alt="销售" width="600" height="400" loading="lazy" data-hover-src="pictures/service.jpg" data-c-img="sales" />
+          <p data-i18n="features.item1.desc">专业团队提供全方位产品咨询与购买方案，让每次选择都安心可靠。</p>
+        </article>
+        <article class="card">
+          <h3 data-i18n="features.item2.title">品质</h3>
+          <img class="card-img" src="pictures/quality.jpg" alt="品质" width="600" height="400" loading="lazy" data-hover-src="pictures/metal-zipper.jpg" data-c-img="quality" />
+          <p data-i18n="features.item2.desc">严格把控每个生产环节，以优质材料与工艺打造经久耐用的产品。</p>
+        </article>
+        <article class="card">
+          <h3 data-i18n="features.item3.title">售后</h3>
+          <img class="card-img" src="pictures/service.jpg" alt="售后" width="600" height="400" loading="lazy" data-hover-src="pictures/sales.jpg" data-c-img="service" />
+          <p data-i18n="features.item3.desc">完善的服务体系快速响应每位客户需求，让您全程无忧。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 第二与第三模块之间：公司简介与名片 -->
+  <section id="intro" class="section intro-section">
+    <div class="container intro-split">
+      <!-- 左：公司简介 -->
+      <div class="intro-part intro-part--left">
+        <div class="intro-frame">
+          <h2 class="intro-title" data-i18n="intro.about.title">公司简介</h2>
+          <p class="intro-text" data-i18n="intro.about.text">BDzipper 是一家专注拉链与五金配件研发、生产与销售的小型制造企业，以稳定品质、灵活定制与负责售后，为服装、箱包、户外等行业客户提供可靠方案，坚持小而精，以匠心做每一件产品。</p>
+          <div class="intro-actions">
+            <a class="btn btn-primary" href="about.html" data-i18n="intro.about.btn">了解我们</a>
+          </div>
+        </div>
+      </div>
+      <!-- 右：名片 -->
+      <div class="intro-part intro-part--right">
+        <div class="intro-frame">
+          <h2 class="intro-title" data-i18n="intro.card.title">名片</h2>
+          <p class="intro-text" data-i18n="intro.card.l1">BDzipper · 五金拉链制造</p>
+          <p class="intro-text" data-i18n="intro.card.l2">联系人：陈先生　电话：+86 132-4947-4767</p>
+          <p class="intro-text" data-i18n="intro.card.l3">邮箱：barrychen@bdzipper.com</p>
+          <div class="intro-actions">
+            <a class="btn btn-primary" href="contact.html" data-i18n="intro.card.btn">联系我们</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 第三模块：多图轮播 -->
+  <section id="gallery" class="section section--wide gallery-section">
+    <div class="container">
+      <h2 class="block-title" data-i18n="gallery.title">精选</h2>
+      <div class="gallery">
+        <div class="gallery-viewport">
+          <div class="gallery-track" id="galleryTrack"></div>
+        </div>
+        <button class="gallery-btn gallery-btn--prev" id="galleryPrev" aria-label="上一组"></button>
+        <button class="gallery-btn gallery-btn--next" id="galleryNext" aria-label="下一组"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 右侧固定悬浮社交栏（折叠：鼠标移近滑出；悬停图标弹出二维码） -->
+  <aside class="social-rail social-rail--collapsed" aria-label="社交媒体">
+    <a class="social-rail__item" href="#" aria-label="WeChat"><i class="social-rail__icon fa-brands fa-weixin" aria-hidden="true"></i><span class="social-rail__qr"><img src="pictures/qrcode-wechat.svg" alt="WeChat 二维码" /><span class="social-rail__qr-cap">WeChat</span></span></a>
+    <a class="social-rail__item" href="#" aria-label="WhatsApp"><i class="social-rail__icon fa-brands fa-whatsapp" aria-hidden="true"></i><span class="social-rail__qr"><img src="pictures/qrcode-whatsapp.svg" alt="WhatsApp 二维码" /><span class="social-rail__qr-cap">WhatsApp</span></span></a>
+    <a class="social-rail__item" href="#" aria-label="Instagram"><i class="social-rail__icon fa-brands fa-instagram" aria-hidden="true"></i><span class="social-rail__qr"><img src="pictures/qrcode-instagram.svg" alt="Instagram 二维码" /><span class="social-rail__qr-cap">Instagram</span></span></a>
+    <a class="social-rail__item" href="#" aria-label="LinkedIn"><i class="social-rail__icon fa-brands fa-linkedin" aria-hidden="true"></i><span class="social-rail__qr"><img src="pictures/qrcode-linkedin.svg" alt="LinkedIn 二维码" /><span class="social-rail__qr-cap">LinkedIn</span></span></a>
+    <a class="social-rail__item" href="#" aria-label="Twitter"><i class="social-rail__icon fa-brands fa-twitter" aria-hidden="true"></i><span class="social-rail__qr"><img src="pictures/qrcode-twitter.svg" alt="Twitter 二维码" /><span class="social-rail__qr-cap">Twitter</span></span></a>
+    <a class="social-rail__item" href="#" aria-label="Facebook"><i class="social-rail__icon fa-brands fa-facebook" aria-hidden="true"></i><span class="social-rail__qr"><img src="pictures/qrcode-facebook.svg" alt="Facebook 二维码" /><span class="social-rail__qr-cap">Facebook</span></span></a>
+    <a class="social-rail__item" href="#" aria-label="YouTube"><i class="social-rail__icon fa-brands fa-youtube" aria-hidden="true"></i><span class="social-rail__qr"><img src="pictures/qrcode-youtube.svg" alt="YouTube 二维码" /><span class="social-rail__qr-cap">YouTube</span></span></a>
+    <a class="social-rail__item" href="#" aria-label="TikTok"><i class="social-rail__icon fa-brands fa-tiktok" aria-hidden="true"></i><span class="social-rail__qr"><img src="pictures/qrcode-tiktok.svg" alt="TikTok 二维码" /><span class="social-rail__qr-cap">TikTok</span></span></a>
+  </aside>
+
+  <!-- 页面底部导航：跟随视口，快捷跳转各模块 -->
+  <nav class="bottom-nav" aria-label="页面快捷导航">
+    <a class="bottom-nav-btn" href="#top" data-i18n="bottomnav.top">顶部</a>
+    <a class="bottom-nav-btn" href="#features" data-i18n="bottomnav.story">故事</a>
+    <a class="bottom-nav-btn" href="#intro" data-i18n="bottomnav.intro">简介</a>
+    <a class="bottom-nav-btn" href="#gallery" data-i18n="bottomnav.gallery">精选</a>
+    <a class="bottom-nav-btn" href="#bottom" data-i18n="bottomnav.bottom">底部</a>
+  </nav>
+
+  <!-- 页脚 -->
+  <footer class="site-footer site-footer--bottom-nav" id="bottom">
+    <div class="container footer-inner">
+      <p data-i18n="footer.copyright">&copy; 2026 BDzipper. 保留所有权利.</p>
+
+      <!-- 页脚语言切换（就地渲染，不跳转） -->
+      <div class="lang-switch lang-switch--footer" role="group" aria-label="语言切换">
+        <button class="lang-btn" data-lang="zh" aria-pressed="true">中文</button>
+        <button class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/hero-sparkle.js"></script>
+  <script src="js/hero-dotmask.js"></script>
+  <script src="js/logo-anim.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/products-subnav.js"></script>
+  <script src="js/subtitle-morph.js"></script>
+  <script>
+    // ===== 第三模块多图轮播：可编辑内容（上限 20） =====
+    window.GALLERY_CONFIG = {
+      max: 20,
+      // 显式设置的图片（可编辑，上限 max）；留空则全部由 pool 随机生成
+      images: [
+        "pictures/metal-zipper.jpg",
+        "pictures/resin-zipper.jpg",
+        "pictures/nylon-zipper.jpg",
+        "pictures/hardware.jpg"
+      ],
+      // 产品页面图片池（不满 max 时随机补足）
+      pool: [
+        "pictures/metal-zipper.jpg",
+        "pictures/resin-zipper.jpg",
+        "pictures/nylon-zipper.jpg",
+        "pictures/hardware.jpg"
+      ]
+    };
+  </script>
+  <script src="js/gallery.js"></script>
+  <script src="js/img-hover.js"></script>
+</body>
+</html>
