@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="BDzipper — Sales · Quality · Service" />
+  <title>BDzipper · Home</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="alternate" hreflang="en" href="index.html" />
+  <link rel="alternate" hreflang="zh" href="../zh/index.html" />
+  <link rel="icon" href="data:," />
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <nav class="nav">
+        <a href="index.html" class="is-current">Home</a>
+        <a href="../products.html">Products</a>
+        <a href="../about.html">About</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+
+      <!-- Header center title: hidden at top, assembles on scroll -->
+      <a class="header-title" href="index.html" data-logo data-anim="assemble">
+        <span class="logo-main logo-main--sm" data-logo-main="BDzipper">BDzipper</span>
+      </a>
+
+      <div class="header-actions">
+        <!-- Header language switch (links) -->
+        <nav class="lang-switch lang-switch--header" aria-label="Language switch">
+          <a class="lang-btn" href="../zh/index.html" hreflang="zh">中文</a>
+          <a class="lang-btn is-active" href="index.html" hreflang="en" aria-current="page">EN</a>
+        </nav>
+        <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="hero" class="hero" data-sparkle-seed="11">
+    <!-- 首屏 A 区（0–20%）：去色实物图片背景（图片路径可改）；
+         下半部分的 1/3（首屏约 13.3%–20%）叠加波点过渡蒙版，波点置于图片之上 -->
+    <div class="hero-zone-media" aria-hidden="true">
+      <div class="hero-zone-fade"></div>
+      <canvas></canvas>
+    </div>
+    <!-- AB 整段颜色滤镜：与背景色相同（夜色三色半透明），替换背景图不影响该滤镜 -->
+    <div class="hero-zone-tint" aria-hidden="true"></div>
+    <!-- 首屏 B 区（20–40%）：还原为纯色背景（透出 body 贯通渐变） -->
+    <div class="hero-zone-b" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <div class="hero-logo" data-logo>
+        <h1 class="logo-main logo-main--xl" data-logo-main="BDzipper">BDzipper</h1>
+      </div>
+      <div class="hero-bottom">
+        <p class="hero-subtitle">Sales · Quality · Service</p>
+        <a class="scroll-cue" href="#features" aria-label="Get started">
+          <span class="scroll-cue__arrow"><span class="scroll-cue__chevron"></span></span>
+          <span class="scroll-cue__arrow"><span class="scroll-cue__chevron"></span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="section">
+    <div class="container">
+      <div class="features-grid">
+        <article class="card">
+          <h3>Sales</h3>
+          <img class="card-img" src="../pictures/sales.jpg" alt="Sales" width="600" height="400" loading="lazy" data-hover-src="../pictures/service.jpg" data-c-img="sales" />
+          <p>A professional team offering full consultation and purchasing solutions for every confident choice.</p>
+        </article>
+        <article class="card">
+          <h3>Quality</h3>
+          <img class="card-img" src="../pictures/quality.jpg" alt="Quality" width="600" height="400" loading="lazy" data-hover-src="../pictures/metal-zipper.jpg" data-c-img="quality" />
+          <p>Strict control at every stage with premium materials and craftsmanship for durable products.</p>
+        </article>
+        <article class="card">
+          <h3>Service</h3>
+          <img class="card-img" src="../pictures/service.jpg" alt="Service" width="600" height="400" loading="lazy" data-hover-src="../pictures/sales.jpg" data-c-img="service" />
+          <p>A complete service system responding quickly to every customer need, worry-free throughout.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Between module 2 and 3: company profile & business card -->
+  <section id="intro" class="section intro-section">
+    <div class="container intro-split">
+      <!-- Left: company profile -->
+      <div class="intro-part intro-part--left">
+        <div class="intro-frame">
+          <h2 class="intro-title">Company Profile</h2>
+          <p class="intro-text">BDzipper is a small manufacturer focused on the R&amp;D, production and sales of zippers and hardware accessories. With stable quality, flexible customization and accountable after-sales service, we deliver reliable solutions for apparel, bag and outdoor clients — small but focused, crafting every product with care.</p>
+          <div class="intro-actions">
+            <a class="btn btn-primary" href="../about.html">About us</a>
+          </div>
+        </div>
+      </div>
+      <!-- Right: business card -->
+      <div class="intro-part intro-part--right">
+        <div class="intro-frame">
+          <h2 class="intro-title">Business Card</h2>
+          <p class="intro-text">BDzipper · Zipper &amp; Hardware Mfg.</p>
+          <p class="intro-text">Contact: Mr. Chen　Tel: +86 132-4947-4767</p>
+          <p class="intro-text">Email: barrychen@bdzipper.com</p>
+          <div class="intro-actions">
+            <a class="btn btn-primary" href="../contact.html">Contact us</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Module 3: multi-image carousel -->
+  <section id="gallery" class="section section--wide gallery-section">
+    <div class="container">
+      <h2 class="block-title">Highlights</h2>
+      <div class="gallery">
+        <div class="gallery-viewport">
+          <div class="gallery-track" id="galleryTrack"></div>
+        </div>
+        <button class="gallery-btn gallery-btn--prev" id="galleryPrev" aria-label="Previous"></button>
+        <button class="gallery-btn gallery-btn--next" id="galleryNext" aria-label="Next"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Right fixed social rail (collapsed: slides out on hover; hover icon pops QR) -->
+  <aside class="social-rail social-rail--collapsed" aria-label="Social media">
+    <a class="social-rail__item" href="#" aria-label="WeChat"><i class="social-rail__icon fa-brands fa-weixin" aria-hidden="true"></i><span class="social-rail__qr"><img src="../pictures/qrcode-wechat.svg" alt="WeChat QR" /><span class="social-rail__qr-cap">WeChat</span></span></a>
+    <a class="social-rail__item" href="#" aria-label="WhatsApp"><i class="social-rail__icon fa-brands fa-whatsapp" aria-hidden="true"></i><span class="social-rail__qr"><img src="../pictures/qrcode-whatsapp.svg" alt="WhatsApp QR" /><span class="social-rail__qr-cap">WhatsApp</span></span></a>
+    <a class="social-rail__item" href="#" aria-label="Instagram"><i class="social-rail__icon fa-brands fa-instagram" aria-hidden="true"></i><span class="social-rail__qr"><img src="../pictures/qrcode-instagram.svg" alt="Instagram QR" /><span class="social-rail__qr-cap">Instagram</span></span></a>
+    <a class="social-rail__item" href="#" aria-label="LinkedIn"><i class="social-rail__icon fa-brands fa-linkedin" aria-hidden="true"></i><span class="social-rail__qr"><img src="../pictures/qrcode-linkedin.svg" alt="LinkedIn QR" /><span class="social-rail__qr-cap">LinkedIn</span></span></a>
+    <a class="social-rail__item" href="#" aria-label="Twitter"><i class="social-rail__icon fa-brands fa-twitter" aria-hidden="true"></i><span class="social-rail__qr"><img src="../pictures/qrcode-twitter.svg" alt="Twitter QR" /><span class="social-rail__qr-cap">Twitter</span></span></a>
+    <a class="social-rail__item" href="#" aria-label="Facebook"><i class="social-rail__icon fa-brands fa-facebook" aria-hidden="true"></i><span class="social-rail__qr"><img src="../pictures/qrcode-facebook.svg" alt="Facebook QR" /><span class="social-rail__qr-cap">Facebook</span></span></a>
+    <a class="social-rail__item" href="#" aria-label="YouTube"><i class="social-rail__icon fa-brands fa-youtube" aria-hidden="true"></i><span class="social-rail__qr"><img src="../pictures/qrcode-youtube.svg" alt="YouTube QR" /><span class="social-rail__qr-cap">YouTube</span></span></a>
+    <a class="social-rail__item" href="#" aria-label="TikTok"><i class="social-rail__icon fa-brands fa-tiktok" aria-hidden="true"></i><span class="social-rail__qr"><img src="../pictures/qrcode-tiktok.svg" alt="TikTok QR" /><span class="social-rail__qr-cap">TikTok</span></span></a>
+  </aside>
+
+  <!-- Page bottom nav: follows viewport, quick jump to each section -->
+  <nav class="bottom-nav" aria-label="Quick page navigation">
+    <a class="bottom-nav-btn" href="#top">Top</a>
+    <a class="bottom-nav-btn" href="#features">Story</a>
+    <a class="bottom-nav-btn" href="#intro">Profile</a>
+    <a class="bottom-nav-btn" href="#gallery">Highlights</a>
+    <a class="bottom-nav-btn" href="#bottom">Bottom</a>
+  </nav>
+
+  <!-- Footer -->
+  <footer class="site-footer site-footer--bottom-nav" id="bottom">
+    <div class="container footer-inner">
+      <p>&copy; 2026 BDzipper. All rights reserved.</p>
+
+      <!-- Footer language switch (links) -->
+      <nav class="lang-switch lang-switch--footer" aria-label="Language switch">
+        <a class="lang-btn" href="../zh/index.html" hreflang="zh">中文</a>
+        <a class="lang-btn is-active" href="index.html" hreflang="en" aria-current="page">EN</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/content.js"></script>
+  <script src="../js/products-subnav.js"></script>
+  <script src="../js/hero-sparkle.js"></script>
+  <script src="../js/hero-dotmask.js"></script>
+  <script src="../js/logo-anim.js"></script>
+  <script src="../js/subtitle-morph.js"></script>
+  <script>
+    // Module 3 carousel: editable content (max 20)
+    window.GALLERY_CONFIG = {
+      max: 20,
+      images: [
+        "../pictures/metal-zipper.jpg",
+        "../pictures/resin-zipper.jpg",
+        "../pictures/nylon-zipper.jpg",
+        "../pictures/hardware.jpg"
+      ],
+      pool: [
+        "../pictures/metal-zipper.jpg",
+        "../pictures/resin-zipper.jpg",
+        "../pictures/nylon-zipper.jpg",
+        "../pictures/hardware.jpg"
+      ]
+    };
+  </script>
+  <script src="../js/gallery.js"></script>
+  <script src="../js/img-hover.js"></script>
+</body>
+</html>
