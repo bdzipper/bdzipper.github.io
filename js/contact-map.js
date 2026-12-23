@@ -4,7 +4,7 @@
 // 坐标默认为上海市（与联系地址一致），可在下方 CENTER 处修改。
 (function () {
   var cfg = window.AMAP_CONFIG || {};
-  var CENTER = [121.473701, 31.230416];
+  var CENTER = [113.661877, 22.913302];
   var MARKER_TITLE = "BDzipper";
 
   function showFallback(container, msg) {
